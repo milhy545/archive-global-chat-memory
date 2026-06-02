@@ -1,0 +1,49 @@
+{
+  "environments": {
+    "zed": {
+      "type": "json",
+      "required_keys": ["role", "content"],
+      "description": "JSON based chat logs with role and content"
+    },
+    "protobuf_chat": {
+      "type": "binary",
+      "magic_bytes": "0a",
+      "description": "Binary protobuf logs starting with standard sequence"
+    },
+    "gemini": {
+      "type": "json",
+      "required_keys": ["role", "parts"],
+      "description": "Gemini JSON format"
+    },
+    "agy": {
+      "type": "json",
+      "required_keys": ["agent", "action"],
+      "description": "Agy JSON format"
+    },
+    "codex": {
+      "type": "json",
+      "required_keys": ["prompt", "completion"],
+      "description": "Codex JSON format"
+    },
+    "pi": {
+      "type": "json",
+      "required_keys": ["user", "pi"],
+      "description": "Pi JSON format"
+    },
+    "opencode": {
+      "type": "json",
+      "required_keys": ["instruction", "code"],
+      "description": "Opencode JSON format"
+    },
+    "kilo": {
+      "type": "json",
+      "required_keys": ["query", "response"],
+      "description": "Kilo JSON format"
+    },
+    "vibe": {
+      "type": "json",
+      "required_keys": ["vibe_check", "status"],
+      "description": "Vibe JSON format"
+    }
+  }
+}

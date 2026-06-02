@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  has_mock:
+    build: 
+      context: .
+      dockerfile: Dockerfile.has_mock
+    ports:
+      - "127.0.0.1:2222:22"
+    volumes:
+      - mock_transcripts:/home/chat-transcripts
+
+  mcp_mock:
+    image: python:3.12-alpine
+    command: sh -c "pip install fastapi uvicorn pydantic && uvicorn mock_mcp_server:app --host 0.0.0.0 --port 7000"
+    volumes:
+      - ./mock_mcp_server.py:/mock_mcp_server.py
+    ports:
+      - "7000:7000"
+
+volumes:
+  mock_transcripts:

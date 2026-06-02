@@ -12,7 +12,7 @@
     },
     "gemini": {
       "type": "json",
-      "required_keys": ["role", "parts"],
+      "required_keys": ["messages", "type"],
       "description": "Gemini JSON format"
     },
     "agy": {
@@ -22,7 +22,7 @@
     },
     "codex": {
       "type": "json",
-      "required_keys": ["prompt", "completion"],
+      "required_keys": ["session_meta", "payload"],
       "description": "Codex JSON format"
     },
     "pi": {

@@ -40,10 +40,17 @@ def upload_to_has(file_path: str, target: str):
     return result.returncode == 0
 
 def call_mcp_store(file_path: str, mcp_url: str):
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            file_content = f.read()
+    except Exception as e:
+        print(f"Failed to read file {file_path} for MCP sync: {e}")
+        return False
+
     data = json.dumps({
         "jsonrpc": "2.0",
         "method": "store_memory",
-        "params": {"id": file_path, "content": "mock content"},
+        "params": {"id": file_path, "content": file_content},
         "id": 1
     }).encode("utf-8")
     req = urllib.request.Request(mcp_url, data=data, headers={"Content-Type": "application/json"})

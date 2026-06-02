@@ -18,3 +18,8 @@ docker-compose up -d
 python3 chaos_log_generator.py --target /tmp/chaos_logs
 ```
 *(Commands for Batch Scanning, Single Session, and Indexing remain structurally similar to V1, but are executed securely).*
+
+## Execution Rules
+**CRITICAL AUTONOMY RULE:**
+1. **Interactive Mode:** If the user invokes this skill with additional text/instructions (e.g., calling the skill with a specific parameter), follow their custom instructions interactively.
+2. **Autonomous Mode:** If the user invokes ONLY the skill name (or just types `/reload`), you MUST NOT ask open-ended questions like "What would you like to do?". Instead, briefly describe what the skill does and ask a simple YES/NO confirmation to start the full process: "Chcete zahájit plně autonomní sken a archivaci všech chatů ze všech podporovaných prostředí?" Upon confirmation, run the batch archival process autonomously without further questions.
